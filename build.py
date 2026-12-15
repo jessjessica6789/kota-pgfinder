@@ -577,3 +577,13 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# GOOGLE SITE VERIFICATION INJECTION
+import re as _gsv_re
+from pathlib import Path as _gsv_Path
+for _gsv_f in _gsv_Path("dist").rglob("*.html"):
+    _gsv_t = _gsv_f.read_text(encoding="utf-8")
+    if "vapOlUCjYEmE4uCMUSw-0E497a62HAEgCA4bNFUZtkk" not in _gsv_t:
+        _gsv_t = _gsv_re.sub(r"</head\s*>", "<meta name=\"google-site-verification\" content=\"vapOlUCjYEmE4uCMUSw-0E497a62HAEgCA4bNFUZtkk\" />\n</head>", _gsv_t, count=1, flags=_gsv_re.I)
+        _gsv_f.write_text(_gsv_t, encoding="utf-8")
