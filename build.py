@@ -24,7 +24,8 @@ from collections import defaultdict, OrderedDict
 # ----------------------------------------------------------------------------
 # LOCKED CONFIGURATION
 # ----------------------------------------------------------------------------
-SITE_URL = "https://kota-pgfinder.cv"          # NO trailing slash
+SITE_URL = "https://kota-pgfinder.cv"
+GOOGLE_VERIFICATION_TAG = '<meta name="google-site-verification" content="yIjmIL7VyWv1AfncLgDC-C9HbVwCG0ZxlBsvd3A3eLY" />'          # NO trailing slash
 SITE_NAME = "Kota PG & Hostel Finder – Verified Hostels, PG & Rooms Index"
 SITE_SHORT = "Kota PG & Hostel Finder"
 CITY_NAME = "Kota"
@@ -579,11 +580,20 @@ if __name__ == "__main__":
     main()
 
 
+
+
 # GOOGLE SITE VERIFICATION INJECTION
-import re as _gsv_re
 from pathlib import Path as _gsv_Path
-for _gsv_f in _gsv_Path("dist").rglob("*.html"):
+
+_gsv_tag = GOOGLE_VERIFICATION_TAG
+_gsv_count = 0
+
+for _gsv_f in _gsv_Path(OUT_DIR).rglob("*.html"):
     _gsv_t = _gsv_f.read_text(encoding="utf-8")
-    if "vapOlUCjYEmE4uCMUSw-0E497a62HAEgCA4bNFUZtkk" not in _gsv_t:
-        _gsv_t = _gsv_re.sub(r"</head\s*>", "<meta name=\"google-site-verification\" content=\"vapOlUCjYEmE4uCMUSw-0E497a62HAEgCA4bNFUZtkk\" />\n</head>", _gsv_t, count=1, flags=_gsv_re.I)
+    if _gsv_tag not in _gsv_t and "</head>" in _gsv_t.lower():
+        _gsv_pos = _gsv_t.lower().find("</head>")
+        _gsv_t = _gsv_t[:_gsv_pos] + _gsv_tag + "\\n" + _gsv_t[_gsv_pos:]
         _gsv_f.write_text(_gsv_t, encoding="utf-8")
+        _gsv_count += 1
+
+print("Google verification injected into {} HTML pages".format(_gsv_count))
