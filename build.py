@@ -4,7 +4,7 @@
 build.py - Kota PG & Hostel Finder static site generator.
 
 Reads data.csv (10,000 rows) and writes a static site into dist/ locked to
-https://kota-pgfinder.pages.dev  (standard library only).
+https://kota-pgfinder.cv  (standard library only).
 
 Expected data.csv columns (aliases in brackets are also accepted):
   slug, name [pg_name,title], locality [area], pincode, price_min [min_price],
@@ -24,7 +24,7 @@ from collections import defaultdict, OrderedDict
 # ----------------------------------------------------------------------------
 # LOCKED CONFIGURATION
 # ----------------------------------------------------------------------------
-SITE_URL = "https://kota-pgfinder.pages.dev"          # NO trailing slash
+SITE_URL = "https://kota-pgfinder.cv"          # NO trailing slash
 SITE_NAME = "Kota PG & Hostel Finder – Verified Hostels, PG & Rooms Index"
 SITE_SHORT = "Kota PG & Hostel Finder"
 CITY_NAME = "Kota"
