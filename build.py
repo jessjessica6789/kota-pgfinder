@@ -592,7 +592,7 @@ for _gsv_f in _gsv_Path(OUT_DIR).rglob("*.html"):
     _gsv_t = _gsv_f.read_text(encoding="utf-8")
     if _gsv_tag not in _gsv_t and "</head>" in _gsv_t.lower():
         _gsv_pos = _gsv_t.lower().find("</head>")
-        _gsv_t = _gsv_t[:_gsv_pos] + _gsv_tag + "\\n" + _gsv_t[_gsv_pos:]
+        _gsv_t = _gsv_t[:_gsv_pos] + _gsv_tag + "\n" + _gsv_t[_gsv_pos:]
         _gsv_f.write_text(_gsv_t, encoding="utf-8")
         _gsv_count += 1
 
